@@ -1,399 +1,417 @@
-/* ==========================================
-   RESET BÁSICO & CONFIGURACIÓN GLOBAL
-   ========================================== */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/*
+  ============================================================
+  WEATHER CHANNEL · ESTILOS
+  ============================================================
+  Leé este archivo de arriba hacia abajo:
+  1. Variables: colores y medidas que se repiten.
+  2. Base: estilos generales de la página.
+  3. Buscador.
+  4. Tarjetas del clima.
+  5. Pantallas grandes y movimiento reducido.
+*/
+
+/* ------------------------------------------------------------
+   1. VARIABLES
+   Cambiar un color acá lo cambia en toda la página.
+------------------------------------------------------------ */
+:root {
+  --fondo: #07131f;
+  --superficie: #0d2233;
+  --superficie-clara: #123149;
+  --celeste: #67d7f5;
+  --violeta: #9b8cff;
+  --amarillo: #ffd166;
+  --texto: #f4f8fb;
+  --texto-suave: #a9bfd0;
+  --borde: rgba(255, 255, 255, 0.12);
+  --error: #ffb4b4;
+
+  --radio: 20px;
+  --sombra: 0 18px 45px rgba(0, 0, 0, 0.28);
+  --fuente: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
-:root {
-    /* 2.1 Color */
-    --color-fondo-principal: #0b0f19;
-    --color-fondo-tarjeta: #151c2c;
-    --color-fondo-input: #1e293b;
-    --color-fondo-pildora: rgba(15, 23, 42, 0.7);
-
-    --color-acento-primario: #38bdf8;
-    --color-acento-secundario: #818cf8;
-    --color-acento-brillo: rgba(56, 189, 248, 0.2);
-
-    --color-texto-primario: #f8fafc;
-    --color-texto-secundario: #94a3b8;
-    --color-texto-atenuado: #64748b;
-
-    --color-borde: rgba(255, 255, 255, 0.08);
-
-    /* Toast semánticos */
-    --toast-advertencia: linear-gradient(to right, #f59e0b, #fbbf24);
-    --toast-advertencia-texto: #000;
-    --toast-info: linear-gradient(to right, #0284c7, #38bdf8);
-    --toast-info-texto: #fff;
-    --toast-error: linear-gradient(to right, #b91c1c, #ef4444);
-    --toast-error-texto: #fff;
-
-    /* 2.2 Tipografía */
-    --fuente-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-    /* 2.3 Espaciado y forma */
-    --espaciado-xs: 0.5rem;
-    --espaciado-sm: 0.75rem;
-    --espaciado-md: 1.25rem;
-    --espaciado-lg: 2rem;
-
-    --radio-md: 12px;
-    --radio-lg: 20px;
-    --radio-completo: 9999px;
-
-    /* 2.4 Elevación */
-    --sombra-tarjeta: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
-    --sombra-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.7), 0 0 25px var(--color-acento-brillo);
-
-    /* 2.5 Movimiento */
-    --transicion-base: all 0.2s ease;
+/* ------------------------------------------------------------
+   2. BASE
+------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
 }
 
 body {
-    background-color: var(--color-fondo-principal);
-    background-image:
-        radial-gradient(at 20% 20%, rgba(56, 189, 248, 0.05) 0px, transparent 50%),
-        radial-gradient(at 80% 80%, rgba(129, 140, 248, 0.05) 0px, transparent 50%);
-    color: var(--color-texto-primario);
-    font-family: var(--fuente-base);
-    min-height: 100vh;
-    padding: var(--espaciado-md);
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 18px 24px;
+  color: var(--texto);
+  font-family: var(--fuente);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(103, 215, 245, 0.2), transparent 34rem),
+    radial-gradient(circle at 92% 18%, rgba(155, 140, 255, 0.18), transparent 30rem),
+    var(--fondo);
 }
 
-.contenedor-app {
-    margin-inline: auto;
-    max-width: 1050px;
+button,
+input {
+  font: inherit;
 }
 
-.titulo-principal {
-    align-items: center;
-    background: linear-gradient(135deg, var(--color-acento-primario) 0%, var(--color-acento-secundario) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: flex;
-    font-size: 1.8rem;
-    font-weight: 800;
-    gap: var(--espaciado-xs);
-    justify-content: center;
-    margin-bottom: var(--espaciado-lg);
-    text-align: center;
+button {
+  cursor: pointer;
 }
 
-.titulo-principal i {
-    color: var(--color-acento-primario);
-    filter: drop-shadow(0 0 8px var(--color-acento-brillo));
-    -webkit-text-fill-color: initial;
+/* El foco visible ayuda a navegar con el teclado. */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 3px;
 }
 
-/* ==========================================
-   BUSCADOR (4.1)
-   ========================================== */
-.caja-busqueda {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-xs);
-    margin-bottom: var(--espaciado-lg);
+.pagina {
+  width: min(1120px, 100%);
+  margin-inline: auto;
 }
 
-.contenedor-input {
-    position: relative;
-    width: 100%;
+.encabezado {
+  max-width: 720px;
+  margin-bottom: 28px;
 }
 
-.icono-busqueda {
-    color: var(--color-texto-atenuado);
-    font-size: 1rem;
-    left: 1rem;
-    pointer-events: none;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: color var(--transicion-base);
+.marca {
+  margin: 0 0 10px;
+  color: var(--celeste);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.input-busqueda {
-    background-color: var(--color-fondo-input);
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-md);
-    color: var(--color-texto-primario);
-    font-size: 1rem;
-    outline: none;
-    padding: var(--espaciado-sm) var(--espaciado-sm) var(--espaciado-sm) 2.75rem;
-    transition: border-color var(--transicion-base), box-shadow var(--transicion-base);
-    width: 100%;
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
-.input-busqueda::placeholder {
-    color: var(--color-texto-atenuado);
+.bajada {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
-.input-busqueda:focus {
-    border-color: var(--color-acento-primario);
-    box-shadow: 0 0 0 4px var(--color-acento-brillo);
+/* ------------------------------------------------------------
+   3. BUSCADOR
+------------------------------------------------------------ */
+.buscador {
+  padding: 18px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: rgba(13, 34, 51, 0.82);
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(14px);
 }
 
-.input-busqueda:focus + .icono-busqueda {
-    color: var(--color-acento-primario);
+.etiqueta-busqueda {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
 }
 
-/* 4.2 Botón primario */
-.btn-agregar {
-    align-items: center;
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    border: none;
-    border-radius: var(--radio-md);
-    color: var(--color-texto-primario);
-    cursor: pointer;
-    display: flex;
-    font-family: inherit;
-    font-weight: 600;
-    gap: var(--espaciado-xs);
-    justify-content: center;
-    padding: var(--espaciado-sm) var(--espaciado-md);
-    transition: transform var(--transicion-base), box-shadow var(--transicion-base);
+.fila-busqueda {
+  display: grid;
+  gap: 10px;
 }
 
-.btn-agregar:hover,
-.btn-agregar:focus-visible {
-    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
-    transform: translateY(-2px);
+input[type="search"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  color: var(--texto);
+  background: rgba(7, 19, 31, 0.72);
 }
 
-.btn-agregar:active {
-    transform: translateY(0);
+input[type="search"]::placeholder {
+  color: #7f99ad;
 }
 
-/* ==========================================
-   TARJETAS DE CLIMA (4.3)
-   ========================================== */
+.boton-principal {
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  color: #07131f;
+  font-weight: 800;
+  background: var(--amarillo);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.boton-principal:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.ciudades-rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.ciudades-rapidas button {
+  padding: 7px 11px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--texto);
+  background: transparent;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.ciudades-rapidas button:hover {
+  border-color: var(--celeste);
+  background: rgba(103, 215, 245, 0.1);
+}
+
+.mensaje {
+  min-height: 1.5em;
+  margin: 14px 4px 0;
+  color: var(--texto-suave);
+}
+
+.mensaje-error {
+  color: var(--error);
+}
+
+/* ------------------------------------------------------------
+   4. TARJETAS DEL CLIMA
+------------------------------------------------------------ */
+.titulo-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 26px 0 16px;
+}
+
+.titulo-seccion h2,
+.titulo-seccion p {
+  margin: 0;
+}
+
+.titulo-seccion p {
+  color: var(--texto-suave);
+}
+
 .grilla-clima {
-    display: grid;
-    gap: var(--espaciado-md);
-    grid-template-columns: 1fr;
+  display: grid;
+  gap: 16px;
 }
 
 .tarjeta {
-    background: linear-gradient(160deg, var(--color-fondo-tarjeta) 0%, var(--color-fondo-principal) 100%);
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-lg);
-    box-shadow: var(--sombra-tarjeta);
-    overflow: hidden;
-    padding: var(--espaciado-md);
-    position: relative;
-    transition: var(--transicion-base);
+  --acento: var(--celeste);
+
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: linear-gradient(155deg, var(--superficie-clara), var(--superficie) 58%);
+  box-shadow: var(--sombra);
+  animation: aparecer 320ms ease both;
 }
 
+/* La franja superior cambia según el clima de cada ciudad. */
 .tarjeta::before {
-    background: linear-gradient(90deg, var(--clima, var(--color-acento-primario)), var(--color-acento-secundario));
-    content: '';
-    height: 3px;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100%;
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--acento);
 }
 
-.tarjeta:hover {
-    border-color: color-mix(in srgb, var(--clima, var(--color-acento-primario)) 40%, transparent);
-    box-shadow: var(--sombra-hover);
-    transform: translateY(-6px);
+.tarjeta[data-clima="soleado"] { --acento: var(--amarillo); }
+.tarjeta[data-clima="noche"] { --acento: var(--violeta); }
+.tarjeta[data-clima="nublado"] { --acento: #b8c7d4; }
+.tarjeta[data-clima="lluvia"] { --acento: var(--celeste); }
+.tarjeta[data-clima="tormenta"] { --acento: #c4a7ff; }
+.tarjeta[data-clima="nieve"] { --acento: #e8f7ff; }
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* 6. Variantes por clima */
-.tarjeta[data-clima="soleado"]   { --clima: #fbbf24; }
-.tarjeta[data-clima="noche"]     { --clima: #818cf8; }
-.tarjeta[data-clima="nublado"]   { --clima: #94a3b8; }
-.tarjeta[data-clima="lluvia"]    { --clima: #38bdf8; }
-.tarjeta[data-clima="tormenta"]  { --clima: #a78bfa; }
-.tarjeta[data-clima="nieve"]     { --clima: #e0f2fe; }
+.fila-superior-tarjeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-.contenido-tarjeta {
-    align-items: center;
+.ciudad {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.pais {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.boton-eliminar {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  color: var(--texto-suave);
+  font-size: 1.25rem;
+  line-height: 1;
+  background: rgba(7, 19, 31, 0.35);
+}
+
+.boton-eliminar:hover {
+  color: var(--texto);
+  border-color: var(--error);
+}
+
+.clima-principal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.icono-clima {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+}
+
+.temperatura {
+  margin: 0;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.descripcion {
+  margin: 6px 0 0;
+  color: var(--acento);
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Sensación, humedad y viento se leen como tres datos cortos. */
+.detalles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+}
+
+.detalle dt {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.detalle dd {
+  margin: 3px 0 0;
+  font-weight: 800;
+}
+
+/* Tarjeta temporal mientras esperamos la respuesta de la API. */
+.tarjeta-cargando {
+  min-height: 250px;
+  color: var(--texto-suave);
+}
+
+.tarjeta-cargando p {
+  margin: 0;
+}
+
+.estado-vacio {
+  padding: 34px 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.estado-vacio p {
+  margin: 6px 0;
+}
+
+.estado-vacio-titulo {
+  color: var(--texto);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.pie {
+  margin-top: 30px;
+  color: #7f99ad;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   5. PANTALLAS GRANDES
+   La página empieza pensada para celular y se expande acá.
+------------------------------------------------------------ */
+@media (min-width: 640px) {
+  body {
+    padding: 48px 28px 28px;
+  }
+
+  .fila-busqueda {
+    grid-template-columns: 1fr auto;
+  }
+
+  .grilla-clima {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .grilla-clima {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .detalles {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle {
     display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-sm);
-    text-align: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
 }
 
-/* 2.2 Tipografía en tarjetas */
-.titulo-tarjeta {
-    color: var(--color-texto-primario);
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.imagen-tarjeta {
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)) saturate(2.5) brightness(1.2);
-    height: 85px;
-    object-fit: contain;
-    width: 85px;
-}
-
-.temperatura-tarjeta {
-    color: var(--color-texto-primario);
-    font-size: 2.25rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-}
-
-.descripcion-tarjeta {
-    color: var(--clima, var(--color-acento-primario));
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: capitalize;
-}
-
-/* 4.4 Píldora de humedad */
-.humedad-tarjeta {
-    align-items: center;
-    background-color: var(--color-fondo-pildora);
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-completo);
-    color: var(--color-texto-secundario);
-    display: inline-flex;
-    font-size: 0.85rem;
-    font-weight: 400;
-    gap: var(--espaciado-xs);
-    padding: var(--espaciado-xs) var(--espaciado-sm);
-}
-
-.humedad-tarjeta i {
-    color: var(--clima, var(--color-acento-primario));
-}
-
-/* 4.5 Botón eliminar */
-.btn-eliminar {
-    align-items: center;
-    background: transparent;
-    border: none;
-    border-radius: var(--radio-completo);
-    color: var(--color-texto-atenuado);
-    cursor: pointer;
-    display: flex;
-    height: 32px;
-    justify-content: center;
-    position: absolute;
-    right: 0.75rem;
-    top: 0.75rem;
-    transition: transform var(--transicion-base), background-color var(--transicion-base), color var(--transicion-base);
-    width: 32px;
-}
-
-.btn-eliminar:hover,
-.btn-eliminar:focus-visible {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
-    transform: rotate(90deg);
-}
-
-/* 4.5 Movimiento - Ciudad duplicada: parpadeo doble (150ms × 2) */
-.pulsacion {
-    animation: titilar 0.6s ease 1;
-}
-
-@keyframes titilar {
-    0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    25% {
-        opacity: 0.5;
-        transform: scale(1.02);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    75% {
-        opacity: 0.5;
-        transform: scale(1.02);
-    }
-}
-
-/* ==========================================
-   5. SKELETON (esqueleto de carga)
-   ========================================== */
-.tarjeta-esqueleto {
-    pointer-events: none;
-}
-
-.tarjeta-esqueleto:hover {
-    transform: none;
-    box-shadow: var(--sombra-tarjeta);
-    border-color: var(--color-borde);
-}
-
-.tarjeta-esqueleto .contenido-tarjeta {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-sm);
-}
-
-.esqueleto {
-    background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.04) 25%,
-        rgba(255, 255, 255, 0.10) 50%,
-        rgba(255, 255, 255, 0.04) 75%
-    );
-    background-size: 200% 100%;
-    animation: brillo-esqueleto 1.4s ease-in-out infinite;
-    border-radius: var(--radio-md);
-}
-
-.esqueleto-titulo { height: 22px; width: 55%; }
-.esqueleto-icono  { border-radius: var(--radio-completo); height: 85px; width: 85px; }
-.esqueleto-temperatura  { height: 36px; width: 40%; }
-.esqueleto-descripcion  { height: 14px; width: 50%; }
-.esqueleto-pildora  { border-radius: var(--radio-completo); height: 30px; width: 60%; }
-
-@keyframes brillo-esqueleto {
-    0%   { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-}
-
+/* Si la persona prefiere menos movimiento, lo desactivamos. */
 @media (prefers-reduced-motion: reduce) {
-    .pulsacion,
-    .esqueleto {
-        animation: none;
-    }
-
-    .tarjeta,
-    .btn-agregar,
-    .icono-busqueda,
-    .input-busqueda,
-    .btn-eliminar {
-        transition: none;
-    }
-}
-
-/* ==========================================
-   3. LAYOUT - RESPONSIVE (MOBILE-FIRST)
-   ========================================== */
-@media (min-width: 600px) {
-    .caja-busqueda {
-        flex-direction: row;
-    }
-
-    .grilla-clima {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 900px) {
-    .titulo-principal {
-        font-size: 2.5rem;
-    }
-
-    .grilla-clima {
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
