@@ -163,7 +163,8 @@ function crearTarjetaClima(datos) {
   const botonEliminar = document.createElement("button");
   botonEliminar.className = "boton-eliminar";
   botonEliminar.type = "button";
-  botonEliminar.textContent = "×";
+
+  botonEliminar.append(crearIconoEliminar());
   botonEliminar.setAttribute("aria-label", `Quitar ${datos.name} de la pantalla`);
   botonEliminar.addEventListener("click", () => {
     ciudadesEnPantalla.delete(normalizarTexto(datos.name));
@@ -204,12 +205,77 @@ function crearTarjetaClima(datos) {
   return tarjeta;
 }
 
+// La × no es una letra: es un dibujo SVG hecho con dos líneas.
+// Así se ve igual en todos los dispositivos y queda bien centrada.
+function crearIconoEliminar() {
+  const espacioSvg = "http://www.w3.org/2000/svg";
+  const icono = document.createElementNS(espacioSvg, "svg");
+  icono.setAttribute("width", "16");
+  icono.setAttribute("height", "16");
+  icono.setAttribute("viewBox", "0 0 24 24");
+  icono.setAttribute("fill", "none");
+  icono.setAttribute("stroke", "currentColor");
+  icono.setAttribute("stroke-width", "2");
+  icono.setAttribute("stroke-linecap", "round");
+  icono.setAttribute("aria-hidden", "true");
+
+  // Cada path es una diagonal de la ×.
+  const diagonalUno = document.createElementNS(espacioSvg, "path");
+  diagonalUno.setAttribute("d", "M6 6l12 12");
+
+  const diagonalDos = document.createElementNS(espacioSvg, "path");
+  diagonalDos.setAttribute("d", "M18 6L6 18");
+
+  icono.append(diagonalUno, diagonalDos);
+  return icono;
+}
+
 function crearTarjetaCargando(ciudad) {
+  // Un "esqueleto" es una tarjeta vacía con la misma forma que la final.
+  // Así la página no salta cuando llegan los datos del clima.
   const tarjeta = document.createElement("article");
   tarjeta.className = "tarjeta tarjeta-cargando";
   tarjeta.setAttribute("aria-hidden", "true");
-  tarjeta.append(crearTexto("p", `Cargando el clima de ${ciudad}…`));
+  tarjeta.title = `Cargando el clima de ${ciudad}`;
+
+  const filaSuperior = document.createElement("div");
+  filaSuperior.className = "fila-superior-tarjeta";
+  filaSuperior.append(
+    crearBloqueEsqueleto("esqueleto-ciudad"),
+    crearBloqueEsqueleto("esqueleto-boton"),
+  );
+
+  const climaPrincipal = document.createElement("div");
+  climaPrincipal.className = "clima-principal";
+
+  const temperaturaYDescripcion = document.createElement("div");
+  temperaturaYDescripcion.append(
+    crearBloqueEsqueleto("esqueleto-temperatura"),
+    crearBloqueEsqueleto("esqueleto-descripcion"),
+  );
+
+  climaPrincipal.append(
+    crearBloqueEsqueleto("esqueleto-icono"),
+    temperaturaYDescripcion,
+  );
+
+  const detalles = document.createElement("div");
+  detalles.className = "detalles esqueleto-detalles";
+  detalles.append(
+    crearBloqueEsqueleto("esqueleto-detalle"),
+    crearBloqueEsqueleto("esqueleto-detalle"),
+    crearBloqueEsqueleto("esqueleto-detalle"),
+  );
+
+  tarjeta.append(filaSuperior, climaPrincipal, detalles);
   return tarjeta;
+}
+
+// Cada bloque gris del esqueleto se crea de la misma manera.
+function crearBloqueEsqueleto(claseExtra) {
+  const bloque = document.createElement("div");
+  bloque.className = `esqueleto ${claseExtra}`;
+  return bloque;
 }
 
 // Crea un elemento de texto sin usar innerHTML.

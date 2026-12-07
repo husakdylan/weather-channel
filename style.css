@@ -272,15 +272,22 @@ input[type="search"]::placeholder {
 }
 
 .boton-eliminar {
+  /* Grid centra la × horizontal y verticalmente dentro del círculo. */
+  display: grid;
+  place-items: center;
   flex: 0 0 auto;
   width: 38px;
   height: 38px;
+  padding: 0;
   border: 1px solid var(--borde);
   border-radius: 50%;
   color: var(--texto-suave);
-  font-size: 1.25rem;
-  line-height: 1;
   background: rgba(7, 19, 31, 0.35);
+}
+
+.boton-eliminar svg {
+  /* El dibujo SVG se centra con el grid del botón. */
+  display: block;
 }
 
 .boton-eliminar:hover {
@@ -337,14 +344,66 @@ input[type="search"]::placeholder {
   font-weight: 800;
 }
 
-/* Tarjeta temporal mientras esperamos la respuesta de la API. */
+/*
+  Esqueleto de carga: bloques grises con la forma de la tarjeta final.
+  El brillo que se mueve indica que todavía estamos esperando datos.
+*/
 .tarjeta-cargando {
   min-height: 250px;
-  color: var(--texto-suave);
+  pointer-events: none;
 }
 
-.tarjeta-cargando p {
-  margin: 0;
+.esqueleto {
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.07) 75%
+  );
+  background-size: 200% 100%;
+  animation: brillo-esqueleto 1.4s ease-in-out infinite;
+}
+
+@keyframes brillo-esqueleto {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.esqueleto-ciudad {
+  width: 58%;
+  height: 24px;
+}
+
+.esqueleto-boton {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.esqueleto-icono {
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+}
+
+.esqueleto-temperatura {
+  width: 92px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.esqueleto-descripcion {
+  width: 72px;
+  height: 16px;
+  margin-top: 10px;
+}
+
+.esqueleto-detalle {
+  height: 38px;
+  border-radius: 12px;
 }
 
 .estado-vacio {
@@ -370,6 +429,15 @@ input[type="search"]::placeholder {
   color: #7f99ad;
   font-size: 0.9rem;
   text-align: center;
+}
+
+.pie p {
+  margin: 4px 0;
+}
+
+.pie .autor {
+  color: var(--texto);
+  font-weight: 800;
 }
 
 /* ------------------------------------------------------------
